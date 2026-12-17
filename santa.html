@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Персональне привітання від Санти з Лапландії</title>
-<meta name="claude:search" content="Сторінка замовлення персонального відеопривітання від Санти з Лапландії. Відвідувач обирає тривалість 15, 30 або 60 секунд, пише, кому привітання і що має сказати Санта, і надсилає заявку. Нічна засніжена Лапландія у вікні з морозними візерунками, північне сяйво, червоний і смарагдовий із золотом.">
-<meta name="description" content="Санта з Лапландії звертається на імʼя до твоєї дитини чи близьких. Відео 15, 30 або 60 секунд, від 1690 ₴.">
+<meta name="claude:search" content="Сторінка замовлення персонального відеопривітання від Санти з Лапландії. Відвідувач замовляє відео на 30 секунд, пише, кому привітання і що має сказати Санта, і надсилає заявку. Нічна засніжена Лапландія у вікні з морозними візерунками, північне сяйво, червоний і смарагдовий із золотом.">
+<meta name="description" content="Санта з Лапландії звертається на імʼя до твоєї дитини чи близьких. Відео 30 секунд, 2990 ₴.">
 <meta property="og:title" content="Персональне привітання від Санти з Лапландії">
 <meta property="og:description" content="Санта називає імʼя, хвалить за успіхи й загадково натякає на подарунок.">
 <meta name="color-scheme" content="dark">
@@ -69,7 +69,7 @@ section{padding:68px 0}
 .step h3{font-size:20px;margin-bottom:6px}
 .step p{margin:0;font-size:14.5px;color:#e2dcd8}
 
-.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.prices{display:grid;grid-template-columns:minmax(0,420px);justify-content:center;gap:14px}
 .price{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 20px;position:relative}
 .price.hit{background:linear-gradient(170deg,rgba(232,196,106,.18),rgba(255,255,255,.04));border-color:var(--gold)}
 .price .tag{position:absolute;top:-11px;left:18px;background:var(--gold);color:#3a1408;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px}
@@ -129,7 +129,7 @@ footer a{color:var(--gold)}
       <p>Санта звертається на імʼя до твоєї дитини чи близьких, хвалить за успіхи цього року і загадково натякає на подарунок. Відео, яке запамʼятають надовго.</p>
       <a class="btn" href="#order">Замовити привітання</a>
       <div class="meta">
-        <div><b>від 1690 ₴</b>відео 15 секунд</div>
+        <div><b>2990 ₴</b>відео 30 секунд</div>
         <div><b>на імʼя</b>і з вашими деталями</div>
         <div><b id="deadlineMeta">до Нового року</b><span id="deadlineSub">у месенджер чи на пошту</span></div>
       </div>
@@ -201,7 +201,7 @@ footer a{color:var(--gold)}
 <section id="prices">
   <div class="wrap">
     <h2>Ціни</h2>
-    <p class="lead">Чим довше відео, тим більше деталей Санта встигне згадати.</p>
+    <p class="lead">Одне відео на 30 секунд, зроблене саме під твою дитину.</p>
     <div class="prices" id="prices-grid"></div>
   </div>
 </section>
@@ -290,9 +290,7 @@ var CONFIG = {
   MIN_DAYS: 3,           // скільки днів мені треба на одне привітання
   // Назви мають збігатися з аркушем «Ціни» в таблиці (A14:A16)
   OPTIONS: [
-    { value: "Привітання 15 секунд", label: "15 секунд", price: 1690, text: "Звернення на імʼя і одна-дві деталі." },
-    { value: "Привітання 30 секунд", label: "30 секунд", price: 1990, text: "Імʼя, успіхи за рік, натяк на подарунок.", hit: true },
-    { value: "Привітання 60 секунд", label: "60 секунд", price: 2690, text: "Ціла маленька історія від Санти." }
+    { value: "Привітання 30 секунд", label: "30 секунд", price: 2990, text: "Санта звертається на імʼя, згадує успіхи за рік і натякає на подарунок." }
   ]
 };
 /* ======================== */
