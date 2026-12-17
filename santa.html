@@ -252,12 +252,12 @@ footer a{color:var(--gold)}
         <div class="total"><span>Разом</span><b id="sumTotal"></b></div>
         <button class="btn" type="submit" id="submitBtn">Надіслати заявку</button>
         <p class="err" id="formErr" role="alert"></p>
-        <p class="note">Спершу я підтверджую деталі, потім надсилаю посилання на оплату карткою, Apple Pay чи Google Pay.</p>
+        <p class="note">Після заявки одразу зʼявиться кнопка оплати: картка, Apple Pay чи Google Pay. Беру замовлення в роботу після оплати.</p>
       </aside>
       <div class="done" id="done">
-        <h3>Дякую, заявку отримав!</h3>
+        <h3 id="doneTitle">Дякую, заявку отримав!</h3>
         <p id="doneText"></p>
-        <div class="pay" id="payBox"><a class="btn" id="payBtn" href="#" target="_blank" rel="noopener">Оплатити</a><p class="note" id="payNote"></p></div>
+        <div class="pay" id="payBox"><a class="btn" id="payBtn" href="#" rel="noopener">Оплатити</a><p class="note" id="payNote"></p></div>
       </div>
     </form>
   </div>
@@ -349,6 +349,25 @@ function calc() {
 ["s-dur", "s-to"].forEach(id => $(id).addEventListener("input", calc));
 calc();
 
+function showPay(url, label, note) { $("payBtn").href = url; $("payBtn").textContent = label.trim(); $("payNote").textContent = note || ""; $("payBox").style.display = "block"; }
+function showDoneOnly(title, text) {
+  $("formBody").style.display = "none"; $("summary").style.display = "none"; $("done").style.display = "block";
+  $("doneTitle").textContent = title; $("doneText").textContent = text;
+}
+// Повернення зі сторінки оплати monobank: ?ref=...
+const payRef = new URLSearchParams(location.search).get("ref");
+if (payRef && /^S[0-9a-f]{16}$/.test(payRef) && !isPreview) {
+  showDoneOnly("Перевіряю оплату…", "Зачекай кілька секунд.");
+  setTimeout(() => $("order").scrollIntoView(), 50);
+  const check = (n) => fetch(CONFIG.APPS_SCRIPT_URL + "?ref=" + payRef).then(r => r.json()).then(res => {
+    if (res && res.paid) { showDoneOnly("Оплату отримано, дякую!", "Беру привітання в роботу і напишу тобі найближчим часом. Готове відео надішлю туди, де ти залишив контакт."); return; }
+    if (res && res.status === "processing" && n < 5) { setTimeout(() => check(n + 1), 3000); return; }
+    showDoneOnly("Оплата не пройшла", "Заявку збережено, але оплати ще немає. Спробуй ще раз.");
+    if (res && res.payUrl && /^https:\/\/pay\.(mbnk\.biz|monobank\.ua)\//.test(res.payUrl)) showPay(res.payUrl, "Оплатити ще раз", "Картка, Apple Pay або Google Pay.");
+  }).catch(() => showDoneOnly("Не вдалося перевірити оплату", "Якщо гроші списались, усе гаразд: я побачу оплату і напишу тобі."));
+  check(0);
+}
+
 $("orderForm").addEventListener("submit", e => {
   e.preventDefault();
   const err = $("formErr"); err.textContent = "";
@@ -367,8 +386,14 @@ $("orderForm").addEventListener("submit", e => {
     .then(res => {
       if (!res || !res.ok) throw new Error((res && res.error) || "error");
       $("formBody").style.display = "none"; $("summary").style.display = "none"; $("done").style.display = "block";
-      $("doneText").textContent = data.name + ", напишу тобі " + (data.messenger ? "у месенджер" : data.email ? "на пошту" : "у соцмережу") + " найближчим часом, щоб уточнити деталі. Потім надішлю посилання на оплату саме на цю суму.";
-      if (CONFIG.PAY_URL) { $("payBtn").href = CONFIG.PAY_URL; $("payNote").textContent = CONFIG.PAY_NOTE; $("payBox").style.display = "block"; }
+      if (res.payUrl && /^https:\/\/pay\.(mbnk\.biz|monobank\.ua)\//.test(res.payUrl)) {
+        $("doneTitle").textContent = "Заявку збережено. Залишилось оплатити";
+        $("doneText").textContent = data.name + ", після оплати я беру привітання в роботу і напишу тобі " + (data.messenger ? "у месенджер" : data.email ? "на пошту" : "у соцмережу") + ".";
+        showPay(res.payUrl, "Оплатити " + fmt((CONFIG.OPTIONS.find(x => x.value === data.duration) || {}).price || 0), "Картка, Apple Pay або Google Pay. Оплата через monobank.");
+      } else {
+        $("doneText").textContent = data.name + ", напишу тобі " + (data.messenger ? "у месенджер" : data.email ? "на пошту" : "у соцмережу") + " найближчим часом, щоб уточнити деталі. Потім надішлю посилання на оплату саме на цю суму.";
+        if (CONFIG.PAY_URL) showPay(CONFIG.PAY_URL, "Оплатити", CONFIG.PAY_NOTE);
+      }
       $("order").scrollIntoView({ behavior: "smooth" });
     })
     .catch(x => {
