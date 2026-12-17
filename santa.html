@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Персональне привітання від Санти з Лапландії</title>
+<meta name="claude:search" content="Сторінка замовлення персонального відеопривітання від Санти з Лапландії. Відвідувач обирає тривалість 15, 30 або 60 секунд, пише, кому привітання і що має сказати Санта, і надсилає заявку. Нічна засніжена Лапландія у вікні з морозними візерунками, північне сяйво, червоний і смарагдовий із золотом.">
+<meta name="description" content="Санта з Лапландії звертається на імʼя до твоєї дитини чи близьких. Відео 15, 30 або 60 секунд, від 2390 ₴.">
+<meta property="og:title" content="Персональне привітання від Санти з Лапландії">
+<meta property="og:description" content="Санта називає імʼя, хвалить за успіхи й загадково натякає на подарунок.">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#9e1b2b;--wine:#1b0a12;--night:#0a1a2c;--emerald:#0d4a3a;--gold:#e8c46a;--gold-2:#f6dd9a;--cream:#fbf4e6;--muted:#b9b2b4;--card:rgba(255,255,255,.06);--line:rgba(232,196,106,.28)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Montserrat,system-ui,sans-serif;color:var(--cream);line-height:1.55;overflow-x:clip;
+  background:radial-gradient(900px 600px at 85% -5%,#7d1424 0,transparent 60%),radial-gradient(900px 700px at 0% 40%,#0c4a3c 0,transparent 55%),linear-gradient(180deg,var(--night),#06101b 60%,var(--wine));background-attachment:fixed}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.12;margin:0}
+h2{font-size:clamp(28px,4.4vw,42px);margin-bottom:10px}
+.lead{color:var(--muted);max-width:620px;margin:0 0 28px}
+section{padding:68px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font:600 16px/1 Montserrat,sans-serif;padding:17px 28px;border-radius:999px;text-decoration:none;
+  background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#3a1408;box-shadow:0 10px 30px rgba(232,196,106,.25);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--line);box-shadow:none}
+.btn[disabled]{opacity:.6;cursor:wait;transform:none}
+
+.hero{padding:48px 0 36px;min-height:90vh;display:flex;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,6vw,62px)}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{font-size:18px;color:#e6e0dc;max-width:520px;margin:20px 0 28px}
+.hero .meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:14px}
+.hero .meta b{color:var(--cream);font-size:20px;display:block}
+
+/* вікно в Лапландію */
+.window{position:relative;aspect-ratio:4/5;border-radius:140px 140px 18px 18px;overflow:hidden;
+  border:14px solid #5a2a17;box-shadow:inset 0 0 0 4px #3a1a0d,0 30px 80px rgba(0,0,0,.6),0 0 0 2px var(--line)}
+.demo-wrap{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:center}
+.phone{border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.15);background:#000;aspect-ratio:9/16;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+.phone.empty{display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#cfc6c0;border-style:dashed;background:transparent}
+@media (max-width:900px){.demo-wrap{grid-template-columns:minmax(0,1fr)}.phone{max-width:320px;justify-self:center;width:100%}}
+.window svg{position:absolute;inset:0;width:100%;height:100%}
+.window .frost{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120px 90px at 0 100%,rgba(255,255,255,.75),transparent 70%),radial-gradient(130px 90px at 100% 100%,rgba(255,255,255,.7),transparent 70%),
+  radial-gradient(90px 70px at 0 0,rgba(255,255,255,.45),transparent 70%),radial-gradient(90px 70px at 100% 0,rgba(255,255,255,.45),transparent 70%)}
+.window .bar-v,.window .bar-h{position:absolute;background:#5a2a17;box-shadow:0 0 0 2px #3a1a0d}
+.window .bar-v{left:calc(50% - 6px);top:0;bottom:0;width:12px}
+.window .bar-h{top:52%;left:0;right:0;height:12px}
+.window .sill{position:absolute;left:0;right:0;bottom:0;height:9%;background:linear-gradient(#fff,#dfe8f2);border-top:2px solid #fff}
+.aurora{animation:glow 7s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.55}to{opacity:.95}}
+
+.says{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.say{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.say h3{font-size:19px;margin-bottom:6px;color:var(--gold-2)}
+.say p{margin:0;font-size:14.5px;color:#e2dcd8}
+.quote{margin-top:22px;padding:22px 24px;border-left:3px solid var(--gold);background:rgba(232,196,106,.07);border-radius:0 18px 18px 0;font:italic 600 19px/1.5 "Playfair Display",serif;color:#f3e9d8}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--red);color:var(--gold-2);font:700 17px Montserrat;margin-bottom:12px;border:1px solid var(--line)}
+.step h3{font-size:20px;margin-bottom:6px}
+.step p{margin:0;font-size:14.5px;color:#e2dcd8}
+
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 20px;position:relative}
+.price.hit{background:linear-gradient(170deg,rgba(232,196,106,.18),rgba(255,255,255,.04));border-color:var(--gold)}
+.price .tag{position:absolute;top:-11px;left:18px;background:var(--gold);color:#3a1408;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px}
+.price .len{color:var(--muted);font-size:14px}
+.price .sum{font:700 34px "Playfair Display",serif;margin:6px 0 8px}
+.price .sum small{font:500 15px Montserrat;color:var(--muted)}
+.price p{margin:0;font-size:14px;color:#e2dcd8}
+
+.form-card{background:rgba(8,18,30,.78);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:28px;padding:30px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:30px}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font:700 20px "Playfair Display",serif;margin-bottom:12px;color:var(--gold-2)}
+label{display:block;font-size:14px;font-weight:500;margin:0 0 6px}
+.hint{font-size:13px;color:var(--muted);margin:4px 0 0}
+input[type=text],input[type=email],input[type=date],select,textarea{width:100%;font:500 16px Montserrat,sans-serif;color:var(--cream);background:rgba(255,255,255,.06);border:1px solid rgba(232,196,106,.25);border-radius:14px;padding:13px 14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);background:rgba(255,255,255,.09)}
+select option{color:#111}
+textarea{min-height:120px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.field{margin-bottom:14px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.summary{position:sticky;top:20px;align-self:start;background:linear-gradient(170deg,rgba(158,27,43,.5),rgba(13,74,58,.35));border:1px solid var(--line);border-radius:22px;padding:22px}
+.summary h3{font-size:20px;margin-bottom:12px}
+.summary .line{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0;border-bottom:1px dashed rgba(232,196,106,.2);color:#e6e0dc}
+.summary .total{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 18px}
+.summary .total b{font:700 30px "Playfair Display",serif;color:var(--gold-2)}
+.summary .btn{width:100%}
+.err{color:#ffb4a8;font-size:14px;margin:10px 0 0;min-height:1em}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+.preview-note{background:rgba(232,196,106,.12);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:18px;display:none}
+.done{display:none;text-align:center;padding:30px 10px;grid-column:1/-1}
+.done h3{font-size:30px;margin-bottom:10px}
+.done p{color:#e6e0dc;max-width:520px;margin:0 auto 20px}
+.pay{display:none}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--gold);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:#e2dcd8;margin:10px 0 0}
+footer{padding:40px 0 110px;color:var(--muted);font-size:14px;text-align:center}
+footer a{color:var(--gold)}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:5;display:none}
+.sticky .btn{width:100%}
+@media (max-width:900px){.hero{min-height:auto}.hero .wrap,.form-card{grid-template-columns:minmax(0,1fr)}.says{grid-template-columns:repeat(2,minmax(0,1fr))}.summary{position:static}.window{max-width:380px;justify-self:center;width:100%}}
+@media (max-width:640px){section{padding:50px 0}.steps,.prices,.row{grid-template-columns:minmax(0,1fr)}.says{grid-template-columns:minmax(0,1fr)}.form-card{padding:20px}.sticky{display:block}}
+@media (prefers-reduced-motion:reduce){.aurora{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<main>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Персональне привітання <em>від Санти</em> прямо з Лапландії</h1>
+      <p>Санта звертається на імʼя до твоєї дитини чи близьких, хвалить за успіхи цього року і загадково натякає на подарунок. Відео, яке запамʼятають надовго.</p>
+      <a class="btn" href="#order">Замовити привітання</a>
+      <div class="meta">
+        <div><b>від 2390 ₴</b>відео 15 секунд</div>
+        <div><b>на імʼя</b>і з вашими деталями</div>
+        <div><b id="deadlineMeta">до Нового року</b><span id="deadlineSub">у месенджер чи на пошту</span></div>
+      </div>
+    </div>
+    <div class="window" aria-label="Вікно, за яким засніжена Лапландія вночі">
+      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06142a"/><stop offset=".6" stop-color="#123a5c"/><stop offset="1" stop-color="#2b5f7d"/></linearGradient>
+          <linearGradient id="aur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#36f0b2" stop-opacity="0"/><stop offset=".4" stop-color="#36f0b2" stop-opacity=".7"/><stop offset=".7" stop-color="#7dd8ff" stop-opacity=".5"/><stop offset="1" stop-color="#b47dff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8ff"/><stop offset="1" stop-color="#b9cce0"/></linearGradient>
+          <radialGradient id="lamp"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="400" height="500" fill="url(#sky)"/>
+        <path class="aurora" d="M-20 120 C80 60 160 170 260 90 S380 60 430 110 L430 160 C340 120 280 210 180 150 S40 170 -20 190Z" fill="url(#aur)"/>
+        <g fill="#fff" opacity=".85"><circle cx="40" cy="40" r="1.4"/><circle cx="120" cy="30" r="1"/><circle cx="300" cy="45" r="1.3"/><circle cx="350" cy="140" r="1"/><circle cx="210" cy="20" r="1.2"/><circle cx="70" cy="200" r="1"/></g>
+        <circle cx="320" cy="80" r="22" fill="#fdf6df"/>
+        <path d="M0 330 C90 280 170 300 250 320 S360 300 400 310 V500 H0Z" fill="#dce8f4"/>
+        <g fill="#0e3b31">
+          <path d="M40 330 l22 -70 l22 70Z"/><path d="M80 330 l16 -50 l16 50Z"/><path d="M300 325 l20 -66 l20 66Z"/><path d="M340 328 l15 -46 l15 46Z"/>
+        </g>
+        <g fill="#fff"><path d="M50 300 l12 -38 l12 38 q-12 -8 -24 0Z"/><path d="M308 296 l12 -37 l12 37 q-12 -8 -24 0Z"/></g>
+        <g transform="translate(160 285)">
+          <rect x="0" y="22" width="90" height="52" fill="#7a2a1c"/>
+          <path d="M-10 26 L45 -8 L100 26Z" fill="#fff"/>
+          <rect x="16" y="38" width="18" height="16" fill="#ffd27a"/><rect x="56" y="38" width="18" height="16" fill="#ffd27a"/>
+          <circle cx="45" cy="46" r="60" fill="url(#lamp)" opacity=".35"/>
+          <rect x="70" y="-4" width="10" height="20" fill="#5a2a17"/>
+        </g>
+        <path d="M0 380 C110 350 220 370 400 350 V500 H0Z" fill="url(#hill)"/>
+        <g transform="translate(70 402)" fill="#3a1a0d"><path d="M0 18 h70 l6 -6" stroke="#3a1a0d" stroke-width="3" fill="none"/><rect x="8" y="4" width="50" height="12" rx="4" fill="#b01e2e"/></g>
+      </svg>
+      <div class="bar-v"></div><div class="bar-h"></div><div class="sill"></div><div class="frost"></div>
+    </div>
+  </div>
+</header>
+
+<section id="demo" class="demo" hidden>
+  <div class="wrap demo-wrap">
+    <div>
+      <h2>Послухай, як вітає Санта</h2>
+      <p class="lead">Ось приклад привітання. Твоє буде з вашими іменами й деталями.</p>
+      <a class="btn" href="#order">Хочу таке привітання</a>
+    </div>
+    <div class="phone" id="demoBox"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Що скаже Санта</h2>
+    <p class="lead">Ти пишеш кілька деталей, а Санта вплітає їх у привітання.</p>
+    <div class="says" id="says"></div>
+    <div class="quote">«Привіт, Мілано! Я бачив, як ти цього року навчилася кататися на велосипеді. Ельфи кажуть, ти була дуже чемною, тож чекай під ялинкою особливий сюрприз…»</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Як це відбувається</h2>
+    <p class="lead">Від тебе пара хвилин на форму. Решту роблю я.</p>
+    <div class="steps">
+      <div class="step"><h3>Заявка</h3><p>Пишеш, кому привітання, від кого і що має сказати Санта.</p></div>
+      <div class="step"><h3>Підтвердження</h3><p>Я звʼязуюся з тобою, уточнюю деталі й підтверджую ціну.</p></div>
+      <div class="step"><h3>Відео</h3><p>Я створюю відео з Сантою за допомогою ШІ і надсилаю тобі готовий файл.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <h2>Ціни</h2>
+    <p class="lead">Чим довше відео, тим більше деталей Санта встигне згадати.</p>
+    <div class="prices" id="prices-grid"></div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <h2>Замовити привітання</h2>
+    <p class="lead">Заповни форму, і я напишу тобі, щоб уточнити деталі.</p>
+    <form class="form-card" id="orderForm" novalidate>
+      <div id="formBody">
+        <div class="preview-note" id="previewNote">Це превʼю сторінки. Тут заявки ще нікуди не надсилаються: запрацюють, коли сторінка буде на сайті й підключена до таблиці.</div>
+        <fieldset>
+          <legend>Кому привітання</legend>
+          <div class="row">
+            <div><label for="s-to">Імʼя *</label><input id="s-to" type="text" maxlength="100" placeholder="Як Санта має звертатися"></div>
+            <div><label for="s-age">Вік або хто це</label><input id="s-age" type="text" maxlength="100" placeholder="6 років, донька / мама / колега"></div>
+          </div>
+          <div class="field"><label for="s-say">Як правильно вимовляти імʼя</label><input id="s-say" type="text" maxlength="150" placeholder="Наголос на «а»: МілАна. Звертатися: «Мілано»"><p class="hint">Щоб Санта назвав імʼя саме так, як ви звикли.</p></div>
+          <div class="field"><label for="s-from">Від кого</label><input id="s-from" type="text" maxlength="150" placeholder="Від мами й тата, від бабусі"></div>
+          <div class="field"><label for="s-msg">Що має сказати Санта</label>
+            <textarea id="s-msg" maxlength="3000" placeholder="Успіхи за рік, чим захоплюється, улюблена іграшка, натяк на подарунок, побажання"></textarea>
+            <p class="hint">Що більше живих деталей, то чарівніше вийде.</p></div>
+        </fieldset>
+        <fieldset>
+          <legend>Відео</legend>
+          <div class="row">
+            <div><label for="s-dur">Тривалість</label><select id="s-dur"></select></div>
+            <div><label for="s-date">Потрібно до</label><input id="s-date" type="date"></div>
+          </div>
+          <p class="hint" id="dateHint"></p>
+        </fieldset>
+        <fieldset>
+          <legend>Як із тобою звʼязатися</legend>
+          <div class="field"><label for="s-name">Твоє імʼя *</label><input id="s-name" type="text" autocomplete="name" maxlength="100"></div>
+          <p class="hint" style="margin:-4px 0 12px">Вкажи хоча б один контакт. Найкраще пошту або месенджер.</p>
+          <div class="row">
+            <div><label for="s-email">Пошта</label><input id="s-email" type="email" autocomplete="email" placeholder="name@gmail.com"></div>
+            <div><label for="s-mess">Telegram, Viber або номер</label><input id="s-mess" type="text" autocomplete="tel" placeholder="@nick або +380…"></div>
+          </div>
+          <div class="field"><label for="s-social">Або соцмережа</label><input id="s-social" type="text" placeholder="Посилання на Instagram чи Facebook"><p class="hint">Сторінка має бути відкритою, щоб я зміг написати.</p></div>
+          <div class="field"><label for="s-comment">Коментар</label><textarea id="s-comment" maxlength="2000" style="min-height:80px" placeholder="Будь-які питання чи побажання"></textarea></div>
+        </fieldset>
+        <div class="hp" aria-hidden="true"><label>Сайт<input id="s-website" tabindex="-1" autocomplete="off"></label></div>
+      </div>
+      <aside class="summary" id="summary">
+        <h3>Твоє замовлення</h3>
+        <div id="sumLines"></div>
+        <div class="total"><span>Разом</span><b id="sumTotal"></b></div>
+        <button class="btn" type="submit" id="submitBtn">Надіслати заявку</button>
+        <p class="err" id="formErr" role="alert"></p>
+        <p class="note">Спершу я підтверджую деталі, потім надсилаю посилання на оплату карткою, Apple Pay чи Google Pay.</p>
+      </aside>
+      <div class="done" id="done">
+        <h3>Дякую, заявку отримав!</h3>
+        <p id="doneText"></p>
+        <div class="pay" id="payBox"><a class="btn" id="payBtn" href="#" target="_blank" rel="noopener">Оплатити</a><p class="note" id="payNote"></p></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Питання</h2>
+    <details><summary>Якою мовою говорить Санта?</summary><p>Українською. Якщо потрібна інша мова, напиши в коментарі, і ми домовимося.</p></details>
+    <details><summary>Коли я отримаю відео?</summary><p>Зазвичай за кілька днів після підтвердження. Перед святами черга більша, тож краще замовляти заздалегідь.</p></details>
+    <details><summary>Це справжній Санта?</summary><p>Санту створено за допомогою штучного інтелекту, а привітання записується спеціально для вас, з вашими іменами й деталями.</p></details>
+    <details><summary>Як я отримаю відео?</summary><p>Надішлю готовий файл у месенджер або на пошту, яку ти вкажеш.</p></details>
+  </div>
+</section>
+
+<footer><div class="wrap">Привітання від Санти · <a href="index.html">Новорічні мультики на замовлення</a> · <a id="igLink" href="#" target="_blank" rel="noopener">Instagram</a></div></footer>
+</main>
+<div class="sticky"><a class="btn" href="#order">Замовити привітання</a></div>
+
+<script>
+/* ===== Налаштування ===== */
+var CONFIG = {
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxUyzC0euOQJFzw78jvMBuQBFidcdJPCHFIQu5YQyYPemkROWWE8RNJ5P4uApM7sDP_/exec",   // та сама адреса /exec, що й для мультиків
+  PAY_URL: "",           // посилання на оплату; поки порожнє, кнопки не видно
+  PAY_NOTE: "Оплачуй, коли я підтвердю деталі в повідомленні.",
+  INSTAGRAM: "https://www.instagram.com/vladmartyn.ai/",
+  DEMO_VIDEO: "",        // приклад привітання, напр. "santa/demo.mp4"; поки порожньо, блоку на сайті не видно
+  DEMO_POSTER: "",       // кадр-обкладинка до прикладу, напр. "santa/demo.jpg"
+  LAST_ORDER_DAY: "2026-12-27", // останній день прийому замовлень до свят
+  MIN_DAYS: 3,           // скільки днів мені треба на одне привітання
+  // Назви мають збігатися з аркушем «Ціни» в таблиці (A14:A16)
+  OPTIONS: [
+    { value: "Привітання 15 секунд", label: "15 секунд", price: 2390, text: "Звернення на імʼя і одна-дві деталі." },
+    { value: "Привітання 30 секунд", label: "30 секунд", price: 3190, text: "Імʼя, успіхи за рік, натяк на подарунок.", hit: true },
+    { value: "Привітання 60 секунд", label: "60 секунд", price: 4690, text: "Ціла маленька історія від Санти." }
+  ]
+};
+/* ======================== */
+{
+const $ = id => document.getElementById(id);
+const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₴";
+const SAYS = [
+  ["Імʼя", "Санта звертається особисто, на імʼя."],
+  ["Успіхи", "Згадує, чого навчилася дитина чи чим пишаєтесь."],
+  ["Захоплення", "Улюблена іграшка, мультик, спорт, хобі."],
+  ["Сюрприз", "Таємничий натяк на подарунок під ялинкою."]
+];
+$("says").innerHTML = SAYS.map(s => `<div class="say"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+$("prices-grid").innerHTML = CONFIG.OPTIONS.map(o => `<div class="price${o.hit ? " hit" : ""}">${o.hit ? '<span class="tag">Найчастіше</span>' : ""}<span class="len">${o.label}</span><div class="sum">${o.price} <small>₴</small></div><p>${o.text}</p></div>`).join("");
+$("s-dur").innerHTML = CONFIG.OPTIONS.map(o => `<option value="${o.value}"${o.hit ? " selected" : ""}>${o.label} · ${fmt(o.price)}</option>`).join("");
+$("igLink").href = CONFIG.INSTAGRAM;
+
+const isPreviewHost = /claude\.ai|claudeusercontent|claude\.site/.test(location.hostname);
+if (CONFIG.DEMO_VIDEO) {
+  const vEl = document.createElement("video");
+  vEl.src = CONFIG.DEMO_VIDEO; if (CONFIG.DEMO_POSTER) vEl.poster = CONFIG.DEMO_POSTER;
+  vEl.controls = true; vEl.playsInline = true; vEl.preload = "metadata";
+  $("demoBox").appendChild(vEl); $("demo").hidden = false;
+} else if (isPreviewHost || !CONFIG.APPS_SCRIPT_URL) {
+  $("demoBox").className = "phone empty"; $("demoBox").textContent = "Тут буде твоє пробне відео з Сантою"; $("demo").hidden = false;
+}
+
+const months = ["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
+const dayText = d => d.getDate() + " " + months[d.getMonth()];
+const today = new Date(); today.setHours(0,0,0,0);
+const last = CONFIG.LAST_ORDER_DAY ? new Date(CONFIG.LAST_ORDER_DAY + "T00:00:00") : null;
+if (last && last >= today) { $("deadlineMeta").textContent = "до " + dayText(last); $("deadlineSub").textContent = "приймаю замовлення до свят"; }
+const pad = n => String(n).padStart(2, "0");
+const iso = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const earliest = new Date(today); earliest.setDate(earliest.getDate() + (CONFIG.MIN_DAYS || 0));
+$("s-date").min = iso(today);
+$("dateHint").textContent = "Готую привітання за " + CONFIG.MIN_DAYS + " дні. Якщо треба швидше, напиши в коментарі.";
+$("s-date").addEventListener("input", () => {
+  const d = $("s-date").value ? new Date($("s-date").value + "T00:00:00") : null;
+  $("dateHint").textContent = d && d < earliest ? "Це дуже скоро. Напиши в коментарі, і я скажу, чи встигну." : "Готую привітання за " + CONFIG.MIN_DAYS + " дні. Якщо треба швидше, напиши в коментарі.";
+});
+
+const isPreview = !CONFIG.APPS_SCRIPT_URL || /claude\.ai|claudeusercontent|claude\.site/.test(location.hostname);
+if (isPreview) $("previewNote").style.display = "block";
+
+function calc() {
+  const o = CONFIG.OPTIONS.find(x => x.value === $("s-dur").value) || CONFIG.OPTIONS[0];
+  const to = $("s-to").value.trim();
+  $("sumLines").innerHTML = `<div class="line"><span>Привітання</span><span>${o.label}</span></div>` +
+    (to ? `<div class="line"><span>Для</span><span></span></div>` : "");
+  if (to) $("sumLines").lastChild.lastChild.textContent = to;
+  $("sumTotal").textContent = fmt(o.price);
+}
+["s-dur", "s-to"].forEach(id => $(id).addEventListener("input", calc));
+calc();
+
+$("orderForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const err = $("formErr"); err.textContent = "";
+  const v = id => $(id).value.trim();
+  const data = { type: "santa", name: v("s-name"), email: v("s-email"), messenger: v("s-mess"), social: v("s-social"),
+    duration: $("s-dur").value, recipient: v("s-to") + (v("s-say") ? " (вимова: " + v("s-say") + ")" : ""), age: v("s-age"), from: v("s-from"), message: v("s-msg"),
+    deadline: $("s-date").value, comment: v("s-comment"), website: $("s-website").value };
+  if (!v("s-to")) { err.textContent = "Напиши, кому привітання."; $("s-to").focus(); return; }
+  if (!data.name) { err.textContent = "Напиши, будь ласка, своє імʼя."; $("s-name").focus(); return; }
+  if (!data.email && !data.messenger && !data.social) { err.textContent = "Вкажи хоча б один контакт: пошту, месенджер або соцмережу."; $("s-email").focus(); return; }
+  if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { err.textContent = "Перевір, будь ласка, пошту."; $("s-email").focus(); return; }
+  if (isPreview) { err.textContent = "Це превʼю: заявку перевірено, але не надіслано. На сайті вона піде в таблицю."; return; }
+  const btn = $("submitBtn"); btn.disabled = true; btn.textContent = "Надсилаю…";
+  fetch(CONFIG.APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify(data) })
+    .then(r => r.json())
+    .then(res => {
+      if (!res || !res.ok) throw new Error((res && res.error) || "error");
+      $("formBody").style.display = "none"; $("summary").style.display = "none"; $("done").style.display = "block";
+      $("doneText").textContent = data.name + ", напишу тобі " + (data.messenger ? "у месенджер" : data.email ? "на пошту" : "у соцмережу") + " найближчим часом, щоб уточнити деталі. Потім надішлю посилання на оплату саме на цю суму.";
+      if (CONFIG.PAY_URL) { $("payBtn").href = CONFIG.PAY_URL; $("payNote").textContent = CONFIG.PAY_NOTE; $("payBox").style.display = "block"; }
+      $("order").scrollIntoView({ behavior: "smooth" });
+    })
+    .catch(x => {
+      btn.disabled = false; btn.textContent = "Надіслати заявку";
+      const known = x && x.message && x.message !== "error" && x.message.indexOf("fetch") < 0;
+      err.textContent = (known ? x.message + " " : "Не вдалося надіслати заявку. ") + "Спробуй ще раз або напиши мені в Instagram.";
+    });
+});
+
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const c = $("snow"), x = c.getContext("2d"), f = [];
+  let W, H;
+  const size = () => { W = c.width = innerWidth; H = c.height = innerHeight; };
+  size(); addEventListener("resize", size);
+  for (let i = 0; i < 80; i++) f.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.2 + .6, s: Math.random() * .6 + .25, d: Math.random() * .6 - .3 });
+  const loop = () => {
+    x.clearRect(0, 0, W, H); x.fillStyle = "rgba(255,255,255,.8)";
+    f.forEach(p => { p.y += p.s; p.x += p.d; if (p.y > H) { p.y = -5; p.x = Math.random() * W; } x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.3); x.fill(); });
+    requestAnimationFrame(loop);
+  };
+  loop();
+}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
